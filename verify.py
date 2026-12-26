@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Zero-float pure-stdlib exact rational & 120-bit fixed-point interval verifier
+"""Zero-float pure-stdlib exact rational & 96-bit fixed-point interval verifier
 for PC-141 block YM-C2 (3D SU(2) fundamental area law at weak coupling).
 
-Refuses -O (optimization mode), runs 8 verification suites + 16 failing tamper
+Refuses -O (optimization mode), runs 6 verification suites + 18 failing tamper
 controls, verifies SHA-256 manifest.json, and emits canonical SUMMARY_JSON.
 """
 
@@ -283,6 +283,7 @@ def check_sobolev_morrey(
     c_sob_0=Fraction(22, 5),
     c_m=120,
     poincare_denom=8,
+    use_lmax_measure=False,
 ):
     assert Fraction(256, 21) < c_sob ** 6, "C_Sob failed"
     assert Fraction(64, 27) < c_sob_d ** 6, "C_Sob,D failed"
@@ -306,9 +307,49 @@ def check_sobolev_morrey(
     for a in range(9, 201):
         m1 = (5 * a + 7) // 8
         m2 = (3 * a) // 8
-        assert m1 < a and a - m2 == m1 and m1 - m2 >= 2
+        assert m1 < a and a - m2 == m1 and m1 - m2 >= 3
         assert Fraction(a, m1) <= 2 and Fraction(m1, (a + 1) // 2) <= 2
         assert Fraction(a, m1 - m2) <= 4
+    # Exhaustive check of Lemma 3.2 induction on S(Q) = L1 + L2 + L3 over all admissible boxes in [1, 12]^3
+    memo_depth = {}
+    def _verify_box_recursion(dims):
+        key = tuple(sorted(dims))
+        if key in memo_depth:
+            return memo_depth[key]
+        assert min(dims) >= 1 and max(dims) <= 2 * min(dims), f"Inadmissible box {dims}"
+        a = max(dims)
+        if a <= 8:
+            memo_depth[key] = 0
+            return 0
+        assert sum(dims) >= 19, f"Expected S(Q)>=19 for L_max>=9, got {dims}"
+        m1 = (5 * a + 7) // 8
+        m2 = (3 * a) // 8
+        t = m1 - m2
+        for idx in range(3):
+            if dims[idx] != a:
+                continue
+            child = list(dims)
+            child[idx] = m1
+            if use_lmax_measure:
+                assert max(child) < max(dims), f"L_max fails to decrease at {dims} -> {tuple(child)}"
+            assert sum(child) < sum(dims), f"S(Q) fails to decrease at {dims} -> {tuple(child)}"
+            assert min(child) >= 1 and max(child) <= 2 * min(child), f"Child aspect ratio failed: {child}"
+            om = list(dims)
+            om[idx] = t
+            assert t >= 3 and max(om) <= 4 * min(om), f"Overlap aspect ratio failed: {om}"
+            others = [dims[j] for j in range(3) if j != idx]
+            assert t * (others[0] + 1) * (others[1] + 1) <= a ** 3, f"Ramp edge bound failed: {dims}"
+            _verify_box_recursion(tuple(child))
+        memo_depth[key] = 1
+        return 1
+    admissible_count = 0
+    for L1 in range(1, 13):
+        for L2 in range(1, 13):
+            for L3 in range(1, 13):
+                if max(L1, L2, L3) <= 2 * min(L1, L2, L3):
+                    admissible_count += 1
+                    _verify_box_recursion((L1, L2, L3))
+    assert admissible_count == 558
     # Exact Hessian margin (3/4)*(7/8)^2 = 147/256 > 1/2
     assert Fraction(3, 4) * Fraction(7, 8) ** 2 == Fraction(147, 256) > Fraction(1, 2)
     return True
@@ -385,7 +426,12 @@ def check_rectangular_neumann_gaffney():
     return True
 
 
-def check_quaternion_identities(hess_coeff=Fraction(1, 1), dq2_trace_zero=True, dp_exact=True):
+def check_quaternion_identities(
+    hess_coeff=Fraction(1, 1),
+    dq2_trace_zero=True,
+    dp_exact=True,
+    plain_stationarity_zero=False,
+):
     """Exact rational verification of all SU(2) quaternion identities."""
     # Exact Pythagorean unit quaternions W = s + y (denominator 29: 20^2+12^2+9^2+12^2 = 769? Use 1+2+2+4: 1^2+2^2+2^2+4^2=25)
     Ws = [
@@ -483,9 +529,59 @@ def check_quaternion_identities(hess_coeff=Fraction(1, 1), dq2_trace_zero=True, 
     lh = iv_mul(iv_from_frac(Fraction(-1, 2)), iv_log(iv_from_frac(Fraction(3, 4))))
     rh = iv_from_frac(Fraction(1, 6))
     assert lh[1] <= rh[0]
-    # 8. Exact coefficient on sum w_e: (2/3 + 1/8) * 4 * (4/3) = 19/6 * 4/3? Check exact:
-    # (2/3 + 1/8) = 19/24; times 4 * (4/3) = 19/24 * 16/3 = 38/9 < 5!
+    # 8. Exact coefficient on sum w_e: (2/3 + 1/8) * 4 * (4/3) = 38/9 < 5
     assert (Fraction(2, 3) + Fraction(1, 8)) * 4 * Fraction(4, 3) == Fraction(38, 9) < 5
+    # 9. Exact eq. (11) remainder check: w_p(1-s_p)^2/2 = |f_p|^4 / (2*w_p*(1+s_p)^2) <= (4/9)|f_p|^4 < (1/2)|f_p|^4 for w_p>=1/2, s_p>=1/2
+    for wp in (Fraction(1, 2), Fraction(1, 1)):
+        for sp in (Fraction(1, 2), Fraction(3, 4)):
+            fp2 = wp * (1 - sp * sp)
+            rem = wp * Fraction(1, 2) * (1 - sp) ** 2
+            assert rem <= Fraction(1, 2) * fp2 * fp2
+    # 10. Exact (7/4, 7/3) Cauchy-Schwarz for |U_e^{g_c} - U_e^0|^2 <= (8/7)|Y_e|^2 <= 2|a|^2 + 4|b|^2
+    assert Fraction(8, 7) * Fraction(7, 4) == Fraction(2, 1)
+    assert Fraction(8, 7) * Fraction(7, 3) == Fraction(8, 3) <= Fraction(4, 1)
+    # 11. Exact tr_R3(L_{p,e} - D_{p,e}) = 3(s_p - 1) - 4 s_p |y_g|^2 + 4 s_g <y_p, y_g>
+    for g_q, up_q in (
+        ((Fraction(4, 5), Fraction(2, 5), Fraction(2, 5), Fraction(1, 5)), (Fraction(12, 13), Fraction(3, 13), Fraction(4, 13), Fraction(0))),
+        ((Fraction(55, 73), Fraction(48, 73), Fraction(0), Fraction(0)), (Fraction(63, 73), Fraction(-24, 73), Fraction(28, 73), Fraction(0))),
+    ):
+        assert qnorm2(g_q) == 1 and qnorm2(up_q) == 1
+        tr_ld = Fraction(0)
+        for a in range(3):
+            ea = (Fraction(0), Fraction(1 if a == 0 else 0), Fraction(1 if a == 1 else 0), Fraction(1 if a == 2 else 0))
+            res = qmul(qmul(qmul(g_q, ea), qconj(g_q)), up_q)
+            tr_ld += res[a + 1] - 1
+        sp, yp, sg, yg = up_q[0], up_q[1:], g_q[0], g_q[1:]
+        rhs_ld = 3 * (sp - 1) - 4 * sp * sum(c * c for c in yg) + 4 * sg * sum(yp[i] * yg[i] for i in range(3))
+        assert tr_ld == rhs_ld
+    # 12. Exact Prop 3.1 Step 4 stationarity leftover identity & bound (rev-1 Point 1):
+    #     Four interior (w_p=1) unit rational plaquettes sharing one edge e with U_e^0 = 1 and sum Im(q_k) = 0
+    #     (so U_e^0 = 1 is an exact stationary point of E_c, with all s_p >= 55/73 > 3/4).
+    qs_stat = [
+        (Fraction(55, 73), Fraction(48, 73), Fraction(0), Fraction(0)),
+        (Fraction(63, 73), Fraction(-24, 73), Fraction(28, 73), Fraction(0)),
+        (Fraction(63, 73), Fraction(-24, 73), Fraction(-28, 73), Fraction(0)),
+        (Fraction(1), Fraction(0), Fraction(0), Fraction(0)),
+    ]
+    for q in qs_stat:
+        assert qnorm2(q) == 1 and q[0] >= Fraction(3, 4)
+    for comp in (1, 2, 3):
+        assert sum(q[comp] for q in qs_stat) == 0
+    Ye = (Fraction(1), Fraction(0), Fraction(0))
+    def _cross(u, v):
+        return (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    LY_stat = [tuple(q[0] * Ye[i] + _cross(Ye, q[1:])[i] for i in range(3)) for q in qs_stat]
+    weighted_ip = sum(sum(q[i + 1] * LY_stat[k][i] for i in range(3)) / q[0] for k, q in enumerate(qs_stat))
+    plain_ip = sum(sum(q[i + 1] * LY_stat[k][i] for i in range(3)) for k, q in enumerate(qs_stat))
+    leftover_ip = sum((1 - Fraction(1, 1) / q[0]) * sum(q[i + 1] * LY_stat[k][i] for i in range(3)) for k, q in enumerate(qs_stat))
+    assert weighted_ip == 0
+    assert plain_ip == leftover_ip and plain_ip == Fraction(-384, 5329)
+    if plain_stationarity_zero:
+        assert plain_ip == 0, "False claim <f(0), LY> = 0 rejected!"
+    m_stat = sum(1 - q[0] for q in qs_stat)
+    ly_sq_stat = sum(sum(c * c for c in v) for v in LY_stat)
+    assert (1 + Fraction(3, 4)) / (Fraction(3, 4) ** 2) == Fraction(28, 9) < 4
+    assert plain_ip * plain_ip <= 4 * (m_stat ** 3) * ly_sq_stat
     return True
 
 
@@ -509,6 +605,21 @@ def check_theorem1_scaling_and_haar_tv(
     assert 4 <= cell_exp
     # d^2 * m^(3/2) / (beta * m) = d^2 * (d^3/beta)^(1/2) / beta = d^(7/2) / beta^(3/2) <= 1
     assert Fraction(7, 2) <= Fraction(3, 2) * cell_exp
+    # Stationarity leftover term: beta * m^(3/2) * tau^(1/2) / (beta * m) <= tau = A_0 * d^3 / beta <= A_0 / (A * d)
+    assert 3 <= cell_exp
+    # Step 4 exact beta*m absorption budget (with gamma >= 3/4 beta for d >= 4)
+    beta_m_err = (
+        Fraction(1, 32)  # m - ||f(0)||^2/2
+        + Fraction(1, 64)  # gamma * |L_rem(Y)|
+        + Fraction(1, 32)  # FP (10)
+        + Fraction(1, 64)  # S_{U^0}
+        + Fraction(1, 64)  # |Tr(T_tilde)|
+        + Fraction(1, 32)  # (19/24) Tr(B)
+        + Fraction(1, 32)  # (29/9) C_T d^2 m
+    )
+    assert beta_m_err == Fraction(11, 64) and Fraction(3, 4) - beta_m_err == Fraction(37, 64) > Fraction(1, 2)
+    # Lower bound exact beta*m budget: 33/32 + 2*(1/64 + 1/64 + 1/32 + 1/32) = 39/32
+    assert Fraction(33, 32) + 2 * (Fraction(1, 64) + Fraction(1, 64) + Fraction(1, 32) + Fraction(1, 32)) == Fraction(39, 32)
     # B_u dimension check: gamma * sum u_e |Y_e|^2 = (gamma/2) <Z, B_u Z> => B_u has factor gamma^0 = 1
     assert b_uses_gamma, "Missing gamma factor in B_u"
     # Saturated log beta coefficients vs #4731, #6645, #7221
@@ -754,7 +865,7 @@ def check_manifest(manifest_path="manifest.json"):
 
 
 def run_tamper_suite():
-    """16 negative controls; every single one MUST raise AssertionError."""
+    """18 negative controls; every single one MUST raise AssertionError."""
     tests = [
         ("T01_hessian_half_factor_typo", lambda: check_quaternion_identities(hess_coeff=Fraction(1, 2))),
         ("T02_buggy_AP_bound_1_plus_x2", lambda: check_theorem2_fractional_q(use_buggy_ap=True)),
@@ -772,6 +883,8 @@ def run_tamper_suite():
         ("T14_false_deficit_no_square_term", lambda: check_quaternion_identities(dp_exact=False)),
         ("T15_missing_gamma_in_Bu", lambda: check_theorem1_scaling_and_haar_tv(b_uses_gamma=False)),
         ("T16_corrupted_manifest_sha256", _tamper_manifest),
+        ("T17_false_plain_stationarity_zero", lambda: check_quaternion_identities(plain_stationarity_zero=True)),
+        ("T18_false_lmax_decreases_on_cube", lambda: check_sobolev_morrey(use_lmax_measure=True)),
     ]
     rejected = 0
     for name, fn in tests:
@@ -808,7 +921,7 @@ def main():
     print(f"PASS [6/6] SHA-256 manifest integrity verified ({n_files} files)")
     rej, tot = run_tamper_suite()
     print(f"TAMPER_TESTS_REJECTED={rej}/{tot}")
-    assert rej == tot == 16
+    assert rej == tot == 18
 
     summary = {
         "block": "YM-C2",

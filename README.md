@@ -20,7 +20,7 @@ This repository contains a self-contained **partial result** toward [PC-141](htt
 ## Files
 
 - [`proof.md`](proof.md) — complete self-contained proof of Theorem 1, Theorem 2, Proposition 3.1 ($\beta \ge A d^4$), Lemmas 2.1–2.3, Lemmas 3.2–3.3, and Remark 2.1 (exact $A = F$ vs. $A = P$ distinction in `#6601` eq. (4)).
-- [`verify.py`](verify.py) — pure Python 3 stdlib, **zero-float**, zero-dependency exact rational & fixed-point interval verifier with **16/16 failing tamper controls**, `-O` refusal (exit code `2`), and SHA-256 manifest verification.
+- [`verify.py`](verify.py) — pure Python 3 stdlib, **zero-float**, zero-dependency exact rational & fixed-point interval verifier with **18/18 failing tamper controls**, `-O` refusal (exit code `2`), and SHA-256 manifest verification.
 - [`verify.sh`](verify.sh) — deterministic single-thread runner (`PYTHONDONTWRITEBYTECODE=1`, `python3 -I -B verify.py`).
 - [`data/certificates.json`](data/certificates.json) — machine-readable exact rational and certified interval constants.
 - [`check_output.txt`](check_output.txt) — canonical stdout of `bash verify.sh` (byte-identical across consecutive runs and fresh clone replay).
@@ -34,4 +34,4 @@ This repository contains a self-contained **partial result** toward [PC-141](htt
 bash verify.sh
 ```
 
-Runs in `< 1s` single-threaded using only the Python 3 standard library (`fractions`, `hashlib`, `json`, `sys`, `os`, `random`), emits `SUMMARY_JSON={...}`, `TAMPER_TESTS_REJECTED=16/16`, and ends with `ALL_CHECKS_PASSED`. Running `python3 -O verify.py` exits with code `2`.
+Runs in `< 1s` single-threaded using only the Python 3 standard library (`fractions`, `hashlib`, `json`, `sys`, `os`, `random`), emits `SUMMARY_JSON={...}`, `TAMPER_TESTS_REJECTED=18/18`, and ends with `ALL_CHECKS_PASSED`. Running `python3 -O verify.py` exits with code `2`.

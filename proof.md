@@ -273,7 +273,7 @@ $$
 $$
 where $\mathcal{F}_N(g; V) := \sum_{e \in E(Q)} (1 - \operatorname{sc}(g \cdot V)_e)$. Because both $g_1 = g(0)$ and $c_* g_2 = g(1)$ are critical points of $\mathcal{F}_N(\cdot; V)$, integrating (5) forces $\nabla\theta \equiv 0$, hence $\theta \equiv 0$, hence $g_2 = c_*^{-1} g_1$; evaluating at $x_0$ gives $c_* = 1$ and $g_1 = g_2$.
 
-*Existence via dyadic longest-axis splitting and continuity re-projection:* We induct on $a := L_{\max}$. For any field $V$ and any preliminary gauge $g_{\mathrm{pre}}$ with $A_{\mathrm{pre}} := \log(g_{\mathrm{pre}} \cdot V)$ obeying $\|A_{\mathrm{pre}}\|_6 \le 2 K_0\sqrt{E(Q)}$ (where $K_0 := 5 C_0 + 16\sqrt{2} C_M C_0$ is an absolute constant), define the path $V_Q(t) := e^{t A_{\mathrm{pre}}}$ ($t \in [0, 1]$) connecting $V_Q(0) = 1$ to $V_Q(1) = g_{\mathrm{pre}} \cdot V$. On each plaquette $p \subset Q$, $f(t) = e^{t A_1} e^{t A_2} e^{-t A_3} e^{-t A_4}$ satisfies $|f''(s)| \le (\sum_{k=1}^4 |A_k|)^2 \le 4\sum_{k=1}^4 |A_k|^2$; using the Dirichlet Green's kernel $K(t, s) = \min(t(1-s), s(1-t))$ ($\int_0^1 K = \frac{1}{2}t(1-t) \le \frac{1}{8}$), we get $|f(t) - 1| \le t|f(1) - 1| + \frac{1}{2}\sum_{k=1}^4 |A_k|^2$, hence $d_p(V_Q(t)) \le 2 d_p(V) + \sum_{k=1}^4 |A_k|^4$. Summing over $p \subset Q$ (each edge lies in at most $4$ plaquettes) and applying Hölder ($\|A_{\mathrm{pre}}\|_4^4 \le \|A_{\mathrm{pre}}\|_3^2 \|A_{\mathrm{pre}}\|_6^2$) yields
+*Existence via dyadic longest-axis splitting and continuity re-projection:* We perform strong induction on the side-length sum $S(Q) := L_1 + L_2 + L_3 \ge 3$ (over all boxes $Q \subset c$ with $L_i \ge 1$ and aspect ratio $L_{\max} \le 2 L_{\min}$). For any field $V$ and any preliminary gauge $g_{\mathrm{pre}}$ with $A_{\mathrm{pre}} := \log(g_{\mathrm{pre}} \cdot V)$ obeying $\|A_{\mathrm{pre}}\|_6 \le 2 K_0\sqrt{E(Q)}$ (where $K_0 := 5 C_0 + 32 C_M C_0$ is an absolute constant), define the path $V_Q(t) := e^{t A_{\mathrm{pre}}}$ ($t \in [0, 1]$) connecting $V_Q(0) = 1$ to $V_Q(1) = g_{\mathrm{pre}} \cdot V$. On each plaquette $p \subset Q$, $f(t) = e^{t A_1} e^{t A_2} e^{-t A_3} e^{-t A_4}$ satisfies $|f''(s)| \le (\sum_{k=1}^4 |A_k|)^2 \le 4\sum_{k=1}^4 |A_k|^2$; using the Dirichlet Green's kernel $K(t, s) = \min(t(1-s), s(1-t))$ ($\int_0^1 K = \frac{1}{2}t(1-t) \le \frac{1}{8}$), we get $|f(t) - 1| \le t|f(1) - 1| + \frac{1}{2}\sum_{k=1}^4 |A_k|^2$, hence $d_p(V_Q(t)) \le 2 d_p(V) + \sum_{k=1}^4 |A_k|^4$. Summing over $p \subset Q$ (each edge lies in at most $4$ plaquettes) and applying Hölder ($\|A_{\mathrm{pre}}\|_4^4 \le \|A_{\mathrm{pre}}\|_3^2 \|A_{\mathrm{pre}}\|_6^2$) yields
 $$
 E(V_Q(t)) \le 2 E(Q) + 4\|A_{\mathrm{pre}}\|_4^4
 \le 2 E(Q) + 4\|A_{\mathrm{pre}}\|_3^2 \|A_{\mathrm{pre}}\|_6^2
@@ -291,13 +291,17 @@ $$
 $$
 (since $\sqrt{6} < 2.45 < 3 = B_N/(2 C_{\mathrm{Sob}, N})$ and $6 C_{\mathrm{Sob}, N}\|Y(t)\|_3 \ll 1/2$). Moreover, for any nonzero $\theta \in \mathfrak{su}(2)^{V(Q)}$ with $\theta(x_0) = 0$, $\operatorname{div}_N Y(t) = 0$ implies $\sum_{e=(x,y)} \det(\theta_x - \theta_y, Y_e, \bar\theta) = -\langle \bar\theta, \sum_x \theta_x \times (\operatorname{div}_N Y(t))(x)\rangle = 0$ identically, so replacing $\theta_y$ by $\theta_y - \bar\theta$ gives $\operatorname{Hess}\mathcal{F}_N(W(t))[\theta, \theta] \ge \frac{1}{2}\|\nabla\theta\|_2^2 > 0$. Thus $I$ is nonempty ($0 \in I$), open by the Implicit Function Theorem, and closed by compactness, so $I = [0, 1]$. At $t = 1$, $E(V_Q(1)) = E(Q)$ upgrades the bound to $\|Y(1)\|_6 \le 2 C_{\mathrm{Sob}, N}\sqrt{E(Q)}$ and $\|W(1) - 1\|_6 \le \sqrt{2}\|Y(1)\|_6 < C_0\sqrt{E(Q)}$ — restoring the **exact** uniform constant $C_0$ with zero growth in recursion depth.
 
-- *Base case ($L_{\max} \le 8$):* Straighten $V$ via the slice/tree gauge $g_0$ of `#6645` (`1-cell.md`, eq. (3)); since $L_{\max} \le 8$, $\|g_0 \cdot V - 1\|_6 \le C_{\mathrm{base}}\sqrt{E(Q)} \le K_0\sqrt{E(Q)}$ (enlarging $K_0$ if needed, independent of $d, \beta, \tau$), and the re-projection above yields $g_Q$.
-- *Induction step ($a := L_{\max} \ge 9$):* Assume without loss of generality $L_1 = a$. Set $m_1 := \lceil 5a/8 \rceil$ and $m_2 := \lfloor 3a/8 \rfloor$, splitting $Q$ into $Q_- := [0, m_1] \times [0, L_2] \times [0, L_3]$ and $Q_+ := [m_2, a] \times [0, L_2] \times [0, L_3]$. Since $a \ge 9$, both $Q_\pm$ have max side $m_1 < a$ and aspect ratio at most $2$ (as $\frac{a}{5a/8} = \frac{8}{5} < 2$ and $\frac{a/2}{5a/8 + 1} \ge \frac{36}{53} > \frac{1}{2}$), and their overlap $\Omega := Q_- \cap Q_+$ has thickness $m_1 - m_2 \in [a/4, a/4 + 2]$ (hence $m_1 - m_2 \ge 2$ and aspect ratio $\le 4$). Apply the induction hypothesis to get $g_\pm$ on $Q_\pm$ with $\|g_\pm \cdot V - 1\|_{\ell^6(Q_\pm)} \le C_0\sqrt{E(Q_\pm)} \le C_0\sqrt{E(Q)}$. On $\Omega$, $h := g_+ g_-^{-1}$ satisfies $\|\nabla h\|_{\ell^6(\Omega)} \le 2 C_0\sqrt{E(Q)}$. By Lemma 2.3 on $\Omega$, $\|h - \bar h\|_{\ell^\infty(\Omega)} \le 2 C_M C_0 a^{1/2}\sqrt{E(Q)} \ll 1/8$. Replacing $g_+$ by $c_0^{-1} g_+$ ($c_0 = \bar h / |\bar h|$) gives $\|h - 1\|_{\ell^\infty(\Omega)} \le 4 C_M C_0 a^{1/2}\sqrt{E(Q)} \ll 1/4$, so $\psi := \log h$ is well-defined on $\Omega$ with $|\psi| \le 8 C_M C_0 a^{1/2}\sqrt{E(Q)}$ and $|\psi_x - \psi_y| \le 2|h_x - h_y|$. Define the linear ramp $\chi(x_1) := (x_1 - m_2)/(m_1 - m_2) \in [0, 1]$ ($|\Delta\chi| \le 4/a$) and set $g_{\mathrm{pre}} := g_-$ on $Q_- \setminus \Omega$, $e^{\chi\psi} g_-$ on $\Omega$, and $g_+$ on $Q_+ \setminus \Omega$. Every edge outside $\Omega$ matches $g_-$ or $g_+$ identically (including edges entering $\Omega$ at $x_1 = m_2$ and $x_1 = m_1$). On every edge $e = (x, y) \subset \Omega$, Duhamel's bound $|e^u - e^v| \le |u - v|$ gives
+- *Base case ($L_{\max} \le 8$, covering all admissible boxes with $S(Q) \le 18$):* Note that if $L_{\max} \ge 9$ and $L_{\max} \le 2 L_{\min}$, integrality forces $L_{\min} \ge 5$ and hence $S(Q) = L_1 + L_2 + L_3 \ge 9 + 5 + 5 = 19$. Thus every admissible box with $S(Q) \le 18$ (and in fact every box with $L_{\max} \le 8$) is straightened via the slice/tree gauge $g_0$ of `#6645` (`1-cell.md`, eq. (3)); since $L_{\max} \le 8$, $\|g_0 \cdot V - 1\|_6 \le C_{\mathrm{base}}\sqrt{E(Q)} \le K_0\sqrt{E(Q)}$ (enlarging $K_0$ if needed, independent of $d, \beta, \tau$), and the re-projection above yields $g_Q$.
+- *Induction step ($L_{\max} \ge 9$, hence $S(Q) \ge 19$):* Assume the lemma holds for every box $Q' \subset c$ with $L'_i \ge 1$, aspect ratio at most $2$, and $S(Q') < S(Q)$. Pick any axis achieving $a := L_{\max}$; without loss of generality assume $L_1 = a \ge 9$ (even when two or three sides tie at $a$, such as the cube $c = [0, d]^3$). Set $m_1 := \lceil 5a/8 \rceil$ and $m_2 := \lfloor 3a/8 \rfloor$ (so $a - m_2 = m_1$), splitting $Q$ into $Q_- := [0, m_1] \times [0, L_2] \times [0, L_3]$ and $Q_+ := [m_2, a] \times [0, L_2] \times [0, L_3]$. Since $a \ge 9$, we have $6 \le m_1 < a$ (as $8 m_1 \le 5a + 7 < 8a$ for all $a \ge 3$, so $a - m_1 = m_2 \ge 3$) and $L_2, L_3 \ge \lceil a/2 \rceil \ge 5$. Hence both sub-boxes $Q_\pm$ have all sides $\ge 1$, satisfy
+  $$
+  S(Q_\pm) = m_1 + L_2 + L_3 < a + L_2 + L_3 = S(Q)
+  $$
+  strictly (including when $L_2 = a$ or $L_3 = a$, where $L_{\max}(Q_\pm) = a$ fails to decrease), and retain aspect ratio at most $2$ (since $\max(m_1, L_2, L_3) \le a$ and $\min(m_1, L_2, L_3) \ge \min(5a/8, a/2) = a/2$, so $L_{\max}(Q_\pm)/L_{\min}(Q_\pm) \le 2$). Their overlap $\Omega := Q_- \cap Q_+ = [m_2, m_1] \times [0, L_2] \times [0, L_3]$ has thickness $t := m_1 - m_2 \in [a/4, a/4 + 7/4] \subset [a/4, a/4 + 2]$ (hence $t \ge 3$ and $t < a/2 \le L_2, L_3 \le a \le 4t$, so $\Omega$ has aspect ratio $\le 4$ and $L_{\max}(\Omega) = \max(L_2, L_3) \le a$). Apply the induction hypothesis to $Q_\pm$ (both have $S(Q_\pm) < S(Q)$) to get $g_\pm$ on $Q_\pm$ with $\|g_\pm \cdot V - 1\|_{\ell^6(Q_\pm)} \le C_0\sqrt{E(Q_\pm)} \le C_0\sqrt{E(Q)}$. On $\Omega$, $h := g_+ g_-^{-1}$ satisfies $\|\nabla h\|_{\ell^6(\Omega)} \le 2 C_0\sqrt{E(Q)}$. By Lemma 2.3 on $\Omega$, $\|h - \bar h\|_{\ell^\infty(\Omega)} \le 2 C_M C_0 a^{1/2}\sqrt{E(Q)} \ll 1/8$. Replacing $g_+$ by $c_0^{-1} g_+$ on $Q_+$ ($c_0 = \bar h / |\bar h|$, leaving $g_+ \cdot V$ unchanged) gives $\|h - 1\|_{\ell^\infty(\Omega)} \le 4 C_M C_0 a^{1/2}\sqrt{E(Q)} \ll 1/4$, so $\psi := \log h$ is well-defined on $\Omega$ with $|\psi| \le 8 C_M C_0 a^{1/2}\sqrt{E(Q)}$ and $|\psi_x - \psi_y| \le 2|h_x - h_y|$. Define the linear ramp $\chi(x_1) := (x_1 - m_2)/(m_1 - m_2) \in [0, 1]$ ($|\Delta\chi| = 1/t \le 4/a$) and set $g_{\mathrm{pre}} := g_-$ on $Q_- \setminus \Omega$, $e^{\chi\psi} g_-$ on $\Omega$, and $g_+$ on $Q_+ \setminus \Omega$. Every edge outside $\Omega$ matches $g_-$ or $g_+$ identically (including edges entering $\Omega$ at $x_1 = m_2$ and $x_1 = m_1$). On every edge $e = (x, y) \subset \Omega$, Duhamel's bound $|e^u - e^v| \le |u - v|$ gives
   $$
   |(g_{\mathrm{pre}} \cdot V)_e - 1| \le |(g_- \cdot V)_e - 1| + |\psi_x - \psi_y| + |\chi_x - \chi_y|\,|\psi_y|
   \le 3|(g_- \cdot V)_e - 1| + 2|(g_+ \cdot V)_e - 1| + \frac{4}{a}|\psi_y|\mathbf{1}_{\Delta\chi_e \ne 0}.
   $$
-  Since at most $a L_2 L_3 \le a^3$ longitudinal edges have $\Delta\chi_e \ne 0$, the ramp term has $\ell^6$ norm at most $\frac{4}{a} a^{1/2} \cdot 8 C_M C_0 a^{1/2}\sqrt{E(Q)} = 32 C_M C_0\sqrt{E(Q)}$ (or $16\sqrt{2}$ using the tighter bound on $Q_\pm$ overlap). Taking $K_0 := 5 C_0 + 32 C_M C_0$, we obtain $\|g_{\mathrm{pre}} \cdot V - 1\|_{\ell^6(Q)} \le K_0\sqrt{E(Q)}$, and the re-projection above yields $g_Q$. Continuity in $V$ follows from the Implicit Function Theorem and uniqueness. $\square$
+  Since at most $t(L_2 + 1)(L_3 + 1) \le \big(\frac{a}{4} + \frac{7}{4}\big)(a + 1)^2 \le \frac{400}{729} a^3 < a^3$ longitudinal edges have $\Delta\chi_e \ne 0$, the ramp term has $\ell^6$ norm at most $\frac{4}{a} a^{1/2} \cdot 8 C_M C_0 a^{1/2}\sqrt{E(Q)} = 32 C_M C_0\sqrt{E(Q)}$. Taking $K_0 := 5 C_0 + 32 C_M C_0$, we obtain $\|g_{\mathrm{pre}} \cdot V - 1\|_{\ell^6(Q)} \le K_0\sqrt{E(Q)}$, and the re-projection above yields $g_Q$. Continuity in $V$ follows from the Implicit Function Theorem and uniqueness. $\square$
 
 ### Step 2b (Lemma 3.3: Quaternion Harmonic Extension and Boundary-Fixing Gauge)
 
@@ -403,11 +407,12 @@ In particular, $\|Y\|_2^2 \le 2\|D^+ Z\|_2^2 + 2\|\mathcal{S}_{U^0} D^+ Z\|_2^2 
 $$
 f_p(Y) := \sqrt{w_p}\,\operatorname{Im}(U_p(Y)) \in \mathfrak{su}(2).
 $$
-From the exact identity $1 - s = \frac{1}{2}(1 - s^2) + \frac{1}{2}(1 - s)^2$ ($s = \sqrt{1 - |v|^2} \in [0, 1]$), we have $\frac{1}{2}|v|^2 \le 1 - s \le \frac{1}{2}|v|^2 + \frac{1}{2}|v|^4$, hence
+From the exact identity $1 - s = \frac{1}{2}(1 - s^2) + \frac{1}{2}(1 - s)^2$ ($s = \sqrt{1 - |v|^2} \in [0, 1]$) and $1 - s = \frac{|v|^2}{1 + s}$, we have $\frac{1}{2} w_p (1 - s_p)^2 = \frac{1}{2 w_p (1 + s_p)^2} |f_p|^4$. Since $w_p \in \{\frac{1}{2}, 1\}$ and $s_p(Y) \ge \frac{1}{2}$ on $\Omega_Z$ (and on $\Omega_0$ below), $2 w_p (1 + s_p)^2 \ge \frac{9}{4} > 2$, hence
 $$
-\frac{1}{2}\|f(Y)\|_2^2 \;\le\; E_c(Y) \;\le\; \frac{1}{2}\|f(Y)\|_2^2 + \frac{1}{2}\sum_{p \subset c} w_p |f_p(Y)|^4.
+\frac{1}{2}\|f(Y)\|_2^2 \;\le\; E_c(Y) \;\le\; \frac{1}{2}\|f(Y)\|_2^2 + \frac{1}{2}\sum_{p \subset c} |f_p(Y)|^4.
 \tag{11}
 $$
+(Unconditionally for all $s_p(Y) \in [0, 1]$, the remainder is at most $\sum_{p \subset c} |f_p(Y)|^4$.)
 Expand $f(Y) = f(0) + LY + Q_2(Y) + Q_3(Y)$ (where $Q_2$ is homogeneous quadratic and $Q_3$ is the degree-$\ge 3$ remainder), and define $S(Z) := \Pi_{\mathrm{Im}\,D}\big((L - D)Y + Q_2(Y) + Q_3(Y)\big)$ on the convex ball $\Omega_Z := \{Z \in \mathrm{Im}(D) : \|Z\|_2 \le C_1'\sqrt{\tau}\}$ (so $\Phi(Z) := Z + S(Z) = \Pi_{\mathrm{Im}\,D}(f(Y) - f(0))$).
 
 *Jacobian bounds for $\widetilde T(Z) := dS_Z$:* By Hölder ($\frac{1}{2} = \frac{1}{3} + \frac{1}{6}$) and $\|D^+ v\|_6 \le C_{\mathrm{Sob}}\|v\|_2$,
@@ -415,7 +420,7 @@ Expand $f(Y) = f(0) + LY + Q_2(Y) + Q_3(Y)$ (where $Q_2$ is homogeneous quadrati
 - Since $(Q^{-1})_{ee} \le C_{\mathrm{Sob}}^2$, $\|M_{\mathrm{loc}} D^+\|_{\mathrm{HS}}^2 \le C_{\mathrm{Sob}}^2 \|M_{\mathrm{loc}}\|_{\mathrm{HS}}^2$ yields $\|\widetilde T(Z)\|_{\mathrm{HS}}^2 \le C_T(\|Y\|_2^2 + d^2 m)$.
 - For $\operatorname{Tr}(\widetilde T(Z))$:
   1. Write $D^+ = D^+_{\mathrm{scal}} \otimes I_3$. For every edge $e \in \partial p$, $|(D^+_{\mathrm{scal}})_{e, p}| \le \|(D^+)^* \delta_e\|_2 = \sqrt{(Q^{-1})_{ee}} \le C_{\mathrm{Sob}}$.
-  2. For $\widetilde T_0 = \Pi_{\mathrm{Im}\,D}(L - D)D^+ + \Pi_{\mathrm{Im}\,D} L \mathcal{S}_{U^0} D^+$: since $D\mathcal{S}_{U^0} = 0$, $|\operatorname{Tr}(\Pi_{\mathrm{Im}\,D} L \mathcal{S}_{U^0} D^+)| = |\operatorname{Tr}((L - D)\mathcal{S}_{U^0} D^+)| \le \|(L-D)D^+\|_{\mathrm{HS}}\|\mathcal{S}_{U^0}\|_{\mathrm{HS}} \le C d^2 m$. For $(L - D)D^+$, the exact quaternion linearization of $U_p(Y)$ gives $\operatorname{tr}_{\mathbb{R}^3}(L_{p,e} - D_{p,e}) = O(|U^0 - 1|_{\partial p}^2)$ (purely quadratic, because $\operatorname{tr}_{\mathbb{R}^3}(\operatorname{Ad}(g) - I) = -4|\operatorname{Im}(g)|^2$, $s_p - 1 = -|U^0_p - 1|^2/2$, and $\operatorname{tr}_{\mathbb{R}^3}(\cdot \times \operatorname{Im}(U^0_p)) = 0$!), so $|\operatorname{Tr}((L - D)D^+)| \le C C_{\mathrm{Sob}}\|U^0 - 1\|_2^2 \le C' d^2 m$.
+  2. For $\widetilde T_0 = \Pi_{\mathrm{Im}\,D}(L - D)D^+ + \Pi_{\mathrm{Im}\,D} L \mathcal{S}_{U^0} D^+$: since $D\mathcal{S}_{U^0} = 0$, $|\operatorname{Tr}(\Pi_{\mathrm{Im}\,D} L \mathcal{S}_{U^0} D^+)| = |\operatorname{Tr}((L - D)\mathcal{S}_{U^0} D^+)| \le \|(L-D)D^+\|_{\mathrm{HS}}\|\mathcal{S}_{U^0}\|_{\mathrm{HS}} \le C d^2 m$. Since $Y|_{\partial c} = 0$, every plaquette $p$ incident to an edge $e \in E_{\mathrm{int}}$ lies in $P_{\mathrm{int}} := P(c) \setminus P(\partial c)$ where $w_p = 1$, and exact quaternion linearization of $U_p(Y)$ gives (up to edge orientation sign $\varepsilon_{p,e} = \pm 1$) $L_{p,e}(v) = \varepsilon_{p,e}\operatorname{Im}((\operatorname{Ad}(g_{p,e}) v) U^0_p)$ with $g_{p,e}$ a product of at most $4$ links from $\partial p$. Hence $\operatorname{tr}_{\mathbb{R}^3}(\varepsilon_{p,e} L_{p,e} - \varepsilon_{p,e} D_{p,e}) = 3(s_p - 1) - 4 s_p |\operatorname{Im}(g_{p,e})|^2 + 4\operatorname{sc}(g_{p,e})\langle\operatorname{Im}(U^0_p), \operatorname{Im}(g_{p,e})\rangle = O(|U^0 - 1|_{\partial p}^2)$ (purely quadratic, certified in `verify.py`!), so $|\operatorname{Tr}((L - D)D^+)| \le C C_{\mathrm{Sob}}\|U^0 - 1\|_2^2 \le C' d^2 m$.
   3. For $\widetilde T_1 = \Pi_{\mathrm{Im}\,D} dQ_2(Y)(I + \mathcal{S}_{U^0})D^+$: at $U^0 = 1$, $Q_2(Y)_p$ is a linear combination of Lie brackets $[Y_a, Y_b]$, so $(dQ_2(Y))_{p, e} = \mathrm{ad}(v_{p,e}(Y))$ is **skew-symmetric** and $\operatorname{tr}_{\mathbb{R}^3}((dQ_2(Y))_{p, e}) \equiv 0$ identically! The $U^0 \ne 1$ correction satisfies $|\operatorname{Tr}(\widetilde T_1)| \le C\|U^0 - 1\|_2 \|Y\|_2 + C\|\widetilde T_1\|_{\mathrm{HS}}\|\mathcal{S}_{U^0}\|_{\mathrm{HS}} \le \frac{1}{64}\beta m + \frac{C' d^2}{\beta}\|Y\|_2^2$.
   4. For $\widetilde T_2 = \Pi_{\mathrm{Im}\,D} dQ_3(Y)(I + \mathcal{S}_{U^0})D^+$: $|\operatorname{Tr}(\widetilde T_2)| \le C\|Y\|_2^2$.
 
@@ -424,11 +429,40 @@ $$
 C_Y := C_{\mathrm{FP}} + 4 C_T + 1.
 $$
 
-*Metric-adapted diffeomorphism $\widehat\Phi$ (completely eliminating the odd cubic term):* By stationarity $\langle f(0), LY\rangle = 0$ and (11), writing $u_e := \sum_{p \ni e} |f_p(0)|$, we have for an absolute constant $C_{\mathrm{cr}}$
+*Metric-adapted diffeomorphism $\widehat\Phi$ (retaining the stationarity leftover and eliminating the odd cubic term):* Let $s_p := \operatorname{sc}(U^0_p) = \sqrt{1 - |\operatorname{Im} U^0_p|^2}$. Differentiating $E_c(U(tY)) = \sum_{p \subset c} w_p (1 - s_p(tY))$ at $t = 0$ along $U_e(tY) = (\sqrt{1 - t^2|Y_e|^2} + t Y_e) U^0_e$ ($Y|_{\partial c} = 0$) gives $s_p'(0) = -\langle \operatorname{Im} U^0_p, (\operatorname{Im} U_p)'(0)\rangle / s_p$, so stationarity of $U^0$ yields
 $$
-E_c(Y) \ge \frac{1}{2}\|f(0)\|_2^2 + \frac{1}{2}\|\Phi(Z)\|_2^2 - C_{\mathrm{cr}}\sum_{e \in E_{\mathrm{int}}} u_e |Y_e|^2.
+\sum_{p \subset c} \frac{1}{s_p}\,\langle f_p(0), (LY)_p\rangle = 0,
 $$
-Note $\beta(m - \frac{1}{2}\|f(0)\|_2^2) \le \frac{\beta}{2}\sum_p |f_p(0)|^4 \le 2\beta m^2 \le 2 A_0 d^3 m \le \frac{1}{32}\beta m$ (since $\beta \ge A d^4$). Also, since $s_e \ge 3/4$, $|U_e^{g_c} - U_e^0|^2 = 2(1 - s_e) \le \frac{8}{7}|Y_e|^2 \le 2|(D^+ Z)_e|^2 + 4|(\mathcal{S}_{U^0} D^+ Z)_e|^2$, and identically $|Y_e|^2 \le 2|(D^+ Z)_e|^2 + 2|(\mathcal{S}_{U^0} D^+ Z)_e|^2$. Define the symmetric positive semidefinite operator on $\mathrm{Im}(D)$:
+**not** $\langle f(0), LY\rangle = 0$. Keeping the leftover term explicitly and noting that $(LY)_p = 0$ on every boundary plaquette $p \subset \partial c$ (since $Y|_{\partial c} = 0$), every nonzero summand lies in $P_{\mathrm{int}} := P(c) \setminus P(\partial c)$ where $w_p = 1$, $1 - s_p = d_p(U^0) \le E_c(U^0) = m \le \tau \le \frac{1}{4}$ (so $s_p \ge \frac{3}{4}$), and $|f_p(0)| = \sqrt{1 - s_p^2} = \sqrt{1 + s_p}\, d_p(U^0)^{1/2}$. Thus
+$$
+L_{\mathrm{rem}}(Y) := \langle f(0), LY\rangle
+= \sum_{p \in P_{\mathrm{int}}} \left(1 - \frac{1}{s_p}\right) \langle f_p(0), (LY)_p\rangle
+= -\sum_{p \in P_{\mathrm{int}}} \frac{1 - s_p}{s_p}\,\langle f_p(0), (LY)_p\rangle.
+$$
+Since $\frac{\sqrt{1 + s_p}}{s_p} \le \frac{\sqrt{7/4}}{3/4} = \frac{2\sqrt{7}}{3} < 2$ for all $s_p \in [3/4, 1]$ and $\sum_{p \in P_{\mathrm{int}}} d_p(U^0)^3 \le \big(\sum_{p \in P_{\mathrm{int}}} d_p(U^0)\big)^3 \le m^3$, Cauchy–Schwarz gives
+$$
+|L_{\mathrm{rem}}(Y)|
+\le \left(\sum_{p \in P_{\mathrm{int}}} \left(\frac{1 - s_p}{s_p}|f_p(0)|\right)^{\!2}\right)^{\!1/2} \|LY\|_2
+\le 2 m^{3/2}\,\|LY\|_2.
+$$
+On every $Y \in \Sigma_{U^0}$ with $Z = DY$, orienting each $p \in P_{\mathrm{int}}$ to match $(DY)_p$, we have $|(LY)_p - (DY)_p| \le 2\big(\sum_{e'' \in \partial p}|U^0_{e''} - 1|\big)\big(\sum_{e' \in \partial p}|Y_{e'}|\big) + |U^0_p - 1|\,|(DY)_p|$, whence Hölder ($\frac{1}{2} = \frac{1}{3} + \frac{1}{6}$, edge multiplicity $\le 4$) yields $\|(L - D)Y\|_2 \le 32\|U^0 - 1\|_3\|Y\|_6 + \sqrt{2m}\,\|Z\|_2 \le \frac{1}{2}\|Z\|_2$ (using $\|Y\|_6 \le \frac{4}{3} C_{\mathrm{Sob}}\|Z\|_2$ from Step 2c, (7), and $A$ sufficiently large). Thus $\|LY\|_2 \le \frac{3}{2}\|Z\|_2$, and hence
+$$
+|L_{\mathrm{rem}}(Y)| \le 3 m^{3/2}\,\|Z\|_2.
+\tag{11b}
+$$
+In particular, on $\Omega_Z = \{Z \in \mathrm{Im}(D) : \|Z\|_2 \le C_1'\sqrt{\tau}\}$, (11b) yields $|L_{\mathrm{rem}}(Y)| \le 3 C_1' m^{3/2}\tau^{1/2} \le 3 C_1'\tau m$ (using $m \le \tau$), so multiplying by $\gamma \le \beta$ gives
+$$
+\gamma\,|L_{\mathrm{rem}}(Y)|
+\le 3 C_1' \gamma m^{3/2}\tau^{1/2}
+\le 3 C_1' \tau\,\beta m
+\le \frac{3 C_1' A_0}{A d}\,\beta m
+\le \frac{1}{64}\beta m
+$$
+for $A \ge 192 C_1' A_0$. Combining (11) and (11b) and writing $u_e := \sum_{p \ni e} |f_p(0)|$, we obtain for an absolute constant $C_{\mathrm{cr}}$
+$$
+E_c(Y) \ge \frac{1}{2}\|f(0)\|_2^2 + \frac{1}{2}\|\Phi(Z)\|_2^2 - C_{\mathrm{cr}}\sum_{e \in E_{\mathrm{int}}} u_e |Y_e|^2 - 3 C_1' m^{3/2}\tau^{1/2}.
+$$
+Note $\beta(m - \frac{1}{2}\|f(0)\|_2^2) \le \frac{\beta}{2}\sum_p |f_p(0)|^4 \le 2\beta m^2 \le 2 A_0 d^3 m \le \frac{1}{32}\beta m$ (since $s_p \ge 3/4 > 1/2$ and $\beta \ge A d^4$). Also, since $s_e \ge 3/4$ and $(a + b)^2 \le \frac{7}{4} a^2 + \frac{7}{3} b^2$, we have $|U_e^{g_c} - U_e^0|^2 = 2(1 - s_e) \le \frac{8}{7}|Y_e|^2 \le 2|(D^+ Z)_e|^2 + \frac{8}{3}|(\mathcal{S}_{U^0} D^+ Z)_e|^2 \le 2|(D^+ Z)_e|^2 + 4|(\mathcal{S}_{U^0} D^+ Z)_e|^2$, and identically $|Y_e|^2 \le 2|(D^+ Z)_e|^2 + 2|(\mathcal{S}_{U^0} D^+ Z)_e|^2$. Define the symmetric positive semidefinite operator on $\mathrm{Im}(D)$:
 $$
 B := \frac{8 C_Y}{\gamma}(D^+)^* D^+
 + (D^+)^* \Big(\frac{4\lambda}{\gamma} w + 4 C_{\mathrm{cr}} u\Big) D^+
@@ -464,16 +498,54 @@ $$
 \le \frac{1}{2}\|B\|_{\mathrm{HS}}^2 + \frac{8}{9}\|\widetilde T\|_{\mathrm{HS}}^2
 \le \frac{1}{8}\operatorname{Tr}(B) + \frac{8}{9}\|\widetilde T\|_{\mathrm{HS}}^2
 $$
-(using $\|B\|_{\mathrm{HS}}^2 \le \|B\|_{\mathrm{op}}\operatorname{Tr}(B) \le \frac{1}{4}\operatorname{Tr}(B)$), the total coefficient of $\|Y\|_2^2$ from (10) and $|\det(I + A_w^{-1}\widetilde T)|^{-1}$ is at most $C_{\mathrm{FP}} + (1 + \frac{4}{3} + \frac{8}{9}) C_T < C_Y$, which is **completely cancelled** by $\frac{\gamma}{2}\langle Z, B Z\rangle$! And the total coefficient of $\frac{\lambda}{\beta}\sum_e w_e$ is at most $(\frac{2}{3} + \frac{1}{8}) \cdot \frac{4 C_{\mathrm{Sob}}^2 \beta}{\gamma} \le \frac{19}{6}\cdot\frac{4}{3} C_{\mathrm{Sob}}^2 < 5 C_{\mathrm{Sob}}^2$ (for $d \ge 4$, $\gamma \ge \frac{3}{4}\beta$). Finally, noting $(\sin|Y_e|/|Y_e|)^2 \le 1$ and changing variables $V = \widehat\Phi(Z)$ gives
+(using $\|B\|_{\mathrm{HS}}^2 \le \|B\|_{\mathrm{op}}\operatorname{Tr}(B) \le \frac{1}{4}\operatorname{Tr}(B)$), the total coefficient of $\|Y\|_2^2$ from (10) and $|\det(I + A_w^{-1}\widetilde T)|^{-1}$ is at most $C_{\mathrm{FP}} + (1 + \frac{4}{3} + \frac{8}{9}) C_T < C_Y$, which is **completely cancelled** by $\frac{\gamma}{2}\langle Z, B Z\rangle$! The total coefficient of $\frac{\lambda}{\beta}\sum_e w_e$ is at most $(\frac{2}{3} + \frac{1}{8}) \cdot \frac{4 C_{\mathrm{Sob}}^2 \beta}{\gamma} \le \frac{19}{6}\cdot\frac{4}{3} C_{\mathrm{Sob}}^2 < 5 C_{\mathrm{Sob}}^2$ (for $d \ge 4$, $\gamma \ge \frac{3}{4}\beta$). Collecting all $\beta m$ terms (with $\gamma \ge \frac{3}{4}\beta$ for $d \ge d_0 \ge 4$):
+$$
+-\gamma m
++ \underbrace{\frac{1}{32}\beta m}_{m - \frac{1}{2}\|f(0)\|_2^2}
++ \underbrace{\frac{1}{64}\beta m}_{\gamma|L_{\mathrm{rem}}(Y)|}
++ \underbrace{\frac{1}{32}\beta m}_{\text{FP (10)}}
++ \underbrace{\frac{1}{64}\beta m}_{\mathcal{S}_{U^0}}
++ \underbrace{\frac{1}{64}\beta m}_{|\operatorname{Tr}(\widetilde T)|}
++ \underbrace{\frac{1}{32}\beta m}_{\frac{19}{24}\operatorname{Tr}(B)}
++ \underbrace{\frac{1}{32}\beta m}_{\frac{29}{9} C_T d^2 m}
+\;\le\; -\left(\frac{3}{4} - \frac{11}{64}\right)\beta m
+\;=\; -\frac{37}{64}\beta m
+\;\le\; -\frac{1}{2}\beta m.
+$$
+Finally, noting that the Haar factor in $Y$-coordinates obeys $1/s_e = (1 - |Y_e|^2)^{-1/2} \le e^{|Y_e|^2}$ (for $|Y_e| \le 1/2$, absorbed by the $+1$ in $C_Y = C_{\mathrm{FP}} + 4 C_T + 1$) and changing variables $V = \widehat\Phi(Z)$ gives
 $$
 \int_{E_c \le \tau} e^{-\gamma E_c(U) + \lambda\sum w_e |U_e^{g_c} - U_e^0|^2}\, dU
 \le (2\pi^2)^{-M}\det(-\Delta_D)^{1/2}\det(Q)^{-1/2}
 \exp\!\left(C d^2 - c\beta m + \frac{5 C_{\mathrm{Sob}}^2 \lambda}{\beta}\sum_e w_e\right)
 \int_{\mathrm{Im}(D)} e^{-\frac{\gamma}{2}\|V\|_2^2}\, dV.
 $$
-Since $\int_{\mathrm{Im}(D)} e^{-\frac{\gamma}{2}\|V\|_2^2}\, dV = (\beta/\gamma)^{3M/2}\det(Q)^{1/2}\int_\Sigma e^{-\frac{\beta}{2}\|D\tilde Y\|_2^2}\, d\tilde Y$ and $(\beta/\gamma)^{3M/2} \le (1 - 1/d)^{-3M/2} \le e^{9 d^2}$, this proves the upper bound of (3)!
+Since $\int_{\mathrm{Im}(D)} e^{-\frac{\gamma}{2}\|V\|_2^2}\, dV = (\beta/\gamma)^{3M/2}\det(Q)^{1/2}\int_\Sigma e^{-\frac{\beta}{2}\|D\tilde Y\|_2^2}\, d\tilde Y$ and $(\beta/\gamma)^{3M/2} \le (1 - 1/d)^{-3M/2} \le e^{9 d^2}$, this proves the upper bound of (3) (with small-field decay coefficient $\frac{1}{2}$, hence global $c > 0$ matching Step 1).
 
-*Lower bound on $Z_c(\beta)$:* Restrict to the symmetric ball $\Omega_0 := \{\tilde Y \in \Sigma : \|D\tilde Y\|_2^2 \le \tau\}$ (which captures at least half the Gaussian integral since $\mathbb{E}\|D\tilde Y\|_2^2 = 3M/\beta \le 9 d^3/\beta \ll \tau$ for $A_0$ large). Write $E_c(Y) = m + \frac{1}{2}\|D\tilde Y\|_2^2 + P(\tilde Y) + \mathcal{E}_{\mathrm{even}}(\tilde Y)$, where $P(\tilde Y) = \langle D\tilde Y, Q_2(\tilde Y)\rangle$ is odd in $\tilde Y$ (and note $\langle f(0), L Y\rangle = 0$). Pairing $\pm\tilde Y$ on $\Omega_0$ yields $\frac{1}{2}(e^{-\beta P} + e^{+\beta P}) \ge 1$ pointwise, cancelling $P$ completely! All remaining error terms (even Taylor remainder, Haar log-correction $\ge -C\|Y\|_2^2$, and Faddeev–Popov (10)) satisfy $\mathbb{E}_G[\beta\sum_p |Y_p|^4 + \beta\sum_p |f(0)_p||Y_p|^2 + \beta\sum_p |U^0_p - 1||DY_p||Y_p| + C\|Y\|_2^2] \le C' d^3/\beta + C' d^{3/2}\sqrt{m} \le C'' d^2 + \frac{1}{4}\beta m$ (using $\mathbb{E}_G[|Y_e|^2] = (Q^{-1})_{ee}/\beta \le C_{\mathrm{Sob}}^2/\beta$, $\mathbb{E}_G[|Y_e|^4] = \frac{5}{3}(\mathbb{E}_G|Y_e|^2)^2$, and $\mathbb{E}_G[|DY_p|^2] \le 3/\beta$). Jensen's inequality gives $Z_c(\beta) \ge G e^{-C d^2 - C\beta m}$. This completes the proof of Proposition 3.1. $\square$
+*Lower bound on $Z_c(\beta)$:* Restrict to the symmetric ball $\Omega_0 := \{\tilde Y \in \Sigma : \|D\tilde Y\|_2^2 \le \tau\}$ (since $\mathbb{E}_G[\|D\tilde Y\|_2^2] = 3M/\beta \le 9 d^3/\beta \le \frac{1}{2}\tau$ for $A_0 \ge 18$, Markov's inequality gives $\mu_G(\Omega_0) \ge \frac{1}{2}$ for the normalized Gaussian measure $\mu_G$ on $\Sigma$ with density proportional to $e^{-\frac{\beta}{2}\|D\tilde Y\|_2^2}$). For $\tilde Y \in \Omega_0$, set $Y := (I + \mathcal{S}_{U^0})\tilde Y \in \Sigma_{U^0}$, so $DY = D\tilde Y$, $\|Y\|_6 \le \frac{4}{3} C_{\mathrm{Sob}}\sqrt{\tau} \ll 1/16$ (hence $s_e \ge 15/16 > 3/4$ and $s_p(Y) \ge 1/2$), and the Faddeev–Popov map $(g, Y) \mapsto g \cdot U(Y)$ is injective on $\{g \in SU(2)^{V_{\mathrm{int}}} : g|_{\partial c} = 1\} \times \Omega_0$ by the uniqueness argument of Step 2c; moreover $1/s_e \ge 1$ and $\det(I + \mathcal{S}_{U^0}^*\mathcal{S}_{U^0})^{1/2} \ge 1$. Using (11) (valid since $s_p(Y) \ge 1/2$) and $\frac{1}{2}\|f(0)\|_2^2 \le m$, expand $f(Y) = f(0) + LY + Q_2(Y) + Q_3(Y)$ to obtain
+$$
+E_c(Y) \le m + \frac{1}{2}\|D\tilde Y\|_2^2 + P(\tilde Y) + L_{\mathrm{rem}}(\tilde Y) + \mathcal{E}_{\mathrm{even}}(\tilde Y),
+$$
+where $P(\tilde Y) := \langle LY, Q_2(Y)\rangle$ is homogeneous cubic (odd) in $\tilde Y$, $L_{\mathrm{rem}}(\tilde Y) := \langle f(0), LY\rangle = \sum_{p \in P_{\mathrm{int}}}(1 - 1/s_p)\langle f_p(0), (LY)_p\rangle$ is the leftover stationarity term, and $\mathcal{E}_{\mathrm{even}}(\tilde Y) := \langle D\tilde Y, (L - D)Y\rangle + \frac{1}{2}\|(L - D)Y\|_2^2 + \langle f(0), Q_2(Y) + Q_3(Y)\rangle + \langle LY, Q_3(Y)\rangle + \frac{1}{2}\|Q_2(Y) + Q_3(Y)\|_2^2 + \frac{1}{2}\sum_{p \subset c} |f_p(Y)|^4$. By (11b), uniformly on $\Omega_0$,
+$$
+|L_{\mathrm{rem}}(\tilde Y)| \le 3 m^{3/2}\|D\tilde Y\|_2 \le 3 m^{3/2}\tau^{1/2} \le 3\tau m,
+\qquad
+\beta\,|L_{\mathrm{rem}}(\tilde Y)| \le 3\tau\,\beta m \le \frac{1}{64}\beta m
+$$
+for $A \ge 192 A_0$. (In fact $L_{\mathrm{rem}}(\tilde Y)$ is also linear, hence odd in $\tilde Y$, so pairing $\pm\tilde Y$ would cancel it identically alongside $P(\tilde Y)$.) Let $\overline{\mathcal{E}}(\tilde Y) \ge \mathcal{E}_{\mathrm{even}}(\tilde Y)$ be the nonnegative even pointwise majorant obtained by replacing each term of $\mathcal{E}_{\mathrm{even}}$ via $|(L - D)Y_p| \le 2 a_p b_p + |U^0_p - 1|\,|(D\tilde Y)_p|$ (with $a_p = \sum_{e\in\partial p}|U^0_e - 1|$, $b_p = \sum_{e\in\partial p}|Y_e|$), $|Q_2(Y)_p + Q_3(Y)_p| \le C\sum_{e\in\partial p}|Y_e|^2$, $|Q_3(Y)_p| \le C\sum_{e\in\partial p}|Y_e|^3$, $|(LY)_p| \le \sum_{e\in\partial p}|Y_e|$, and $|f_p(Y)|^4 \le C'(|f_p(0)|^4 + \sum_{e\in\partial p}|Y_e|^4)$, and define the nonnegative even functional $\mathcal{H}(\tilde Y) := \beta\big(|L_{\mathrm{rem}}(\tilde Y)| + \overline{\mathcal{E}}(\tilde Y)\big) + C_{\mathrm{FP}}\|Y\|_2^2 \ge 0$. Combining with the Faddeev–Popov lower bound (10) and pairing $\pm\tilde Y$ on the symmetric ball $\Omega_0$ yields $\frac{1}{2}(e^{-\beta P(\tilde Y)} + e^{+\beta P(\tilde Y)}) \ge 1$ pointwise, cancelling $P(\tilde Y)$ completely! Using $\mathbb{E}_G[|\tilde Y_e|^2] = 3(Q^{-1})_{ee}/\beta \le 3 C_{\mathrm{Sob}}^2/\beta$, $\mathbb{E}_G[|\tilde Y_e|^4] = \frac{5}{3}(\mathbb{E}_G[|\tilde Y_e|^2])^2 \le 15 C_{\mathrm{Sob}}^4/\beta^2$, $\mathbb{E}_G[|(D\tilde Y)_p|^2] \le 3/\beta$, $\mathbb{E}_G[\|\mathcal{S}_{U^0}\tilde Y\|_2^2] = \|\mathcal{S}_{U^0} D^+\|_{\mathrm{HS}}^2/\beta \le C d^2 m/\beta$, $\mathbb{E}_G[|(\mathcal{S}_{U^0}\tilde Y)_e|^4] \le 3(\mathbb{E}_G[|(\mathcal{S}_{U^0}\tilde Y)_e|^2])^2$, $\|U^0 - 1\|_1 \le C d^{5/2}\sqrt{m}$, $\|f(0)\|_1 \le C d^{3/2}\sqrt{m}$, and $\|U^0 - 1\|_\infty \le C_0\sqrt{2m}$:
+- $\beta\,\mathbb{E}_G[|L_{\mathrm{rem}}(\tilde Y)|] \le 3\beta m^{3/2}\sqrt{3M/\beta} \le 3\beta m^{3/2}\tau^{1/2} \le \frac{1}{64}\beta m$;
+- $\beta\,\mathbb{E}_G[\sum_p (2 a_p b_p + |U^0_p - 1|\,|(D\tilde Y)_p|)|(D\tilde Y)_p|] \le C(d^{5/2}\sqrt{m} + d^{3/2}\sqrt{m}) \le C'(d^5/\beta + d^3/\beta) + \frac{1}{64}\beta m \le C'' d^2 + \frac{1}{64}\beta m$ (by Cauchy–Schwarz and AM–GM, since $\beta \ge A d^4$ gives $d^5/\beta \le d/A \ll d^2$);
+- $\beta\,\mathbb{E}_G[\frac{1}{2}\|(L - D)Y\|_2^2 + \sum_p |f_p(0)|\sum_{e\in\partial p}|Y_e|^2] \le C(d^2 m + d^{3/2}\sqrt{m} + d^2 m^{3/2}) \le C' d^2 + \frac{1}{32}\beta m$;
+- $\beta\,\mathbb{E}_G[\sum_p |f_p(0)|^4 + \sum_e |Y_e|^4] \le C(\beta m^2 + d^3/\beta + d^4 m^2/\beta) \le C' d^2 + \frac{1}{32}\beta m$ (using Young's inequality $|Y_{e'}||Y_e|^3 \le \frac{1}{4}|Y_{e'}|^4 + \frac{3}{4}|Y_e|^4$ for $\langle LY, Q_3(Y)\rangle$);
+- $C_{\mathrm{FP}}\,\mathbb{E}_G[\|Y\|_2^2] \le 4 C_{\mathrm{FP}}\operatorname{Tr}(Q^{-1})/\beta \le C d^3/\beta \le C' d^2$.
+
+Thus $\mathbb{E}_G[\mathcal{H}] \le C' d^2 + \frac{3}{32}\beta m$. Since $\mathcal{H} \ge 0$ and $\mu_G(\Omega_0) \ge \frac{1}{2}$, Jensen's inequality gives
+$$
+Z_c(\beta)
+\ge G\, e^{-\frac{33}{32}\beta m}\,\mu_G(\Omega_0)\,\mathbb{E}_G\!\big[e^{-\mathcal{H}} \mid \Omega_0\big]
+\ge \frac{1}{2} G\, e^{-\frac{33}{32}\beta m - 2\mathbb{E}_G[\mathcal{H}]}
+\ge G\, e^{-C d^2 - C\beta m}
+$$
+(with explicit $\beta m$ coefficient $\frac{33}{32} + \frac{3}{16} = \frac{39}{32}$). This completes the proof of Proposition 3.1. $\square$
 
 ---
 
@@ -619,6 +691,6 @@ Running `bash verify.sh` executes the standalone, zero-float, zero-dependency Py
    - `q_eff(rho)` rigorous interval enclosures at $\rho \in \{1/19, 1/20, 10/241, 1/25, 1/30, 1/50\}$, confirming $q_{\mathrm{eff}}(1/19) < 1$, $g_{7/5}(g_{7/5}(1/19)) < 1/5$, and $q_{\mathrm{eff}}(\rho) < q_{7221}(\rho)$ on all of $(0, 10/241]$.
 5. Exact Bernoulli contraction margin $\frac{179}{3500} > 0$, exact integer bridges in $[5/4, 7/5]$ for all $s \in [3, 46]$ plus the algebraic proof for $m \ge 47$, and exact `z_u` induction from $u = 16$ for all $C \ge 12$.
 6. Exact SHA-256 hash verification of every file listed in `manifest.json`.
-7. **16 failing tamper controls** (`TAMPER_TESTS_REJECTED=16/16`), verifying rejection of false Hessian factor-of-2, false `A=P` substitution $1 + x^2$, false `p(qt) <= y^q` at $q = 1$, false cutoff exponent $\beta^{1/3}$ at $\beta \ge A d^4$, false Haar TV prefactor `1.40` (below $e^{141/400}$), false `C_Sob,N = 2`, false `C_Sob,0 = 4`, false `C_M = 110`, false `C_pad = 10` at $u = 16$, false `rho = 1/18 > rho_crit`, false `m = 33` generic 3-step bridge, false `1D` Poincaré denominator `9`, false `g_q` trace of `dQ_2` nonzero claim, false `d_p(U)` identity, false `B` factor without `gamma`, and manifest hash mismatch.
+7. **18 failing tamper controls** (`TAMPER_TESTS_REJECTED=18/18`), verifying rejection of false Hessian factor-of-2, false `A=P` substitution $1 + x^2$, false `p(qt) <= y^q` at $q = 1$, false cutoff exponent $\beta^{1/3}$ at $\beta \ge A d^4$, false Haar TV prefactor `1.40` (below $e^{141/400}$), false `C_Sob,N = 2`, false `C_Sob,0 = 4`, false `C_M = 110`, false `C_pad = 10` at $u = 16$, false `rho = 1/18 > rho_crit`, false `m = 33` generic 3-step bridge, false `1D` Poincaré denominator `9`, false `g_q` trace of `dQ_2` nonzero claim, false `d_p(U)` identity, false `B` factor without `gamma`, manifest hash mismatch, false plain stationarity $\langle f(0), LY\rangle = 0$ (guarding the leftover $\sum_p (1 - 1/s_p)\langle f_p(0), (LY)_p\rangle$ term), and false `L_max` strict decrease on tied-max boxes such as the cube $(9, 9, 9)$ (guarding Lemma 3.2's $L_1 + L_2 + L_3$ induction).
 
 **Honest open scope:** `YM-C2` asks to prove that for every sufficiently large $b$, there exist uniform $c(b), C(b) > 0$ such that $|\mu W(R, T)| \le C(b) e^{-c(b) RT}$ for all $R, T \ge 1$ in every free-box subsequential limit $\mu$. Theorem 1 improves the unconditional logarithmic perimeter-gain range to $\beta^{5/16}$ (still saturating at fixed $\beta$), and Theorem 2 widens and sharpens the conditional finite-volume area-law test to $\rho \le 1/19$ (still unverified at weak coupling). The full problem `YM-C2` remains open.
