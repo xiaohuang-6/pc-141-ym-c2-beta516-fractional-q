@@ -1,0 +1,17 @@
+{
+  "block": "YM-C2",
+  "claim_type": "partial_result",
+  "files": {
+    "LICENSE": "cad505713112839663e90315a20c858de0f6632d1bf926cef897291e70d8b1ea",
+    "README.md": "2179f9cc25f7cc4757f12c43060ab9a45a709c17e74d3ecfd29a4e2385a2b547",
+    "data/certificates.json": "69c9ca95a8915598f155c8ec7a61d14ada9715443830922b2b1f2ca14ea8a270",
+    "log.md": "890767e42448d5ea2300c130ef890331b0b917642141e6ea3bb2deb4b118d7f8",
+    "proof.md": "80de7f57e91dfb8b888eaf0e16acca4feeb26065962eb7ab9a5e1d987d84f247",
+    "trace/events.jsonl": "bf6aae4fcec93db36a14cb865cad2328347009a006b42bba2b820fb09974083f",
+    "verify.py": "d9bcbe49c626c58c9d9efa411cc6ebeca49afe00625c4c42847d320c304f812d",
+    "verify.sh": "8af15275a6d5a3259364bb8327cb43cbe71c3e98a20bb4ab663fa505c245621e"
+  },
+  "hash_algorithm": "sha256",
+  "note": "check_output.txt and manifest.json are excluded to avoid circular hashing.",
+  "problem": "PC-000141"
+}

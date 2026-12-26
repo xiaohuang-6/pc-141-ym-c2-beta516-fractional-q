@@ -1,0 +1,109 @@
+{
+  "block": "YM-C2",
+  "claim_type": "partial_result",
+  "fixed_point_bits": 96,
+  "problem": "PC-000141",
+  "sobolev_morrey": {
+    "C_M": 120,
+    "C_Sob": "8/5",
+    "C_Sob_0": "22/5",
+    "C_Sob_D": "6/5",
+    "C_Sob_N": "11/5",
+    "hessian_coercivity_margin": "147/256",
+    "poincare_1d_neumann_const": "1/8"
+  },
+  "theorem1": {
+    "cell_threshold": "beta>=A*d^4",
+    "haar_tv_K_min": 64,
+    "haar_tv_exp_s0_iv": [
+      "1.422619",
+      "1.422620"
+    ],
+    "haar_tv_l2_ub_iv": [
+      "0.000000",
+      "1.413536"
+    ],
+    "haar_tv_lambda_max": "1/1000",
+    "haar_tv_prefactor": "29/20",
+    "haar_tv_split_S0": "47/200",
+    "haar_tv_univ_exp_s0_iv": [
+      "9.776680",
+      "9.776681"
+    ],
+    "haar_tv_univ_l2_ub_iv": [
+      "0.000000",
+      "7.109707"
+    ],
+    "haar_tv_univ_prefactor": "49/5",
+    "haar_tv_univ_split_S0": "38/25",
+    "sat_log_beta_coeff": "15/(64*pi)",
+    "uncond_cutoff": "beta^(5/16)"
+  },
+  "theorem2": {
+    "bernoulli_margin": "179/3500",
+    "bridge_start_m": 47,
+    "bridges_verified_s_3_to_46": 44,
+    "c_pad": 12,
+    "exp_10_9_iv": [
+      "3.037731",
+      "3.037732"
+    ],
+    "mass_gap_ms_enclosures": {
+      "1/25": [
+        "0.435136",
+        "0.437823"
+      ],
+      "10/241": [
+        "0.381648",
+        "0.384348"
+      ],
+      "baseline_7221_10_241": [
+        "0.003668",
+        "0.003669"
+      ],
+      "baseline_7221_1_25": [
+        "0.056142",
+        "0.056143"
+      ]
+    },
+    "q_eff_enclosures": {
+      "1/19": [
+        "0.997247",
+        "0.998669"
+      ],
+      "1/20": [
+        "0.912281",
+        "0.916151"
+      ],
+      "1/25": [
+        "0.645440",
+        "0.647177"
+      ],
+      "1/30": [
+        "0.499294",
+        "0.503698"
+      ],
+      "1/50": [
+        "0.259258",
+        "0.261449"
+      ],
+      "10/241": [
+        "0.680894",
+        "0.682735"
+      ]
+    },
+    "q_range": "[5/4, 7/5]",
+    "raw_low_rho_limit": "(7/5)^7",
+    "rho_max": "1/19",
+    "y_ub_at_1_19_iv": [
+      "0.121406",
+      "0.121407"
+    ],
+    "z_ind_ratio_u16_ub_iv": [
+      "0.016936",
+      "0.016937"
+    ],
+    "z_u_start": 16
+  },
+  "zero_float_pure_stdlib": true
+}

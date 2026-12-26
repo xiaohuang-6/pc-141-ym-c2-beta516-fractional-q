@@ -1,0 +1,9 @@
+PASS [1/6] Sobolev, 1D Neumann Poincare, 3D Morrey, and split-aspect constants
+PASS [2/6] Exact rectangular 3D discrete Neumann Gaffney identity (3 boxes)
+PASS [3/6] Exact SU(2) quaternion identities (det A_W, Hess, tr Ad, tr dQ2, Jacobian)
+PASS [4/6] Theorem 1: L(beta)=beta^(5/16), beta>=A*d^4, Haar TV<=29/20 (univ 49/5)
+PASS [5/6] Theorem 2: fractional-q [5/4,7/5], rho_max=1/19, bridges=44, z_u ind
+PASS [6/6] SHA-256 manifest integrity verified (8 files)
+TAMPER_TESTS_REJECTED=16/16
+SUMMARY_JSON={"block": "YM-C2", "c_m": 120, "c_sob": "8/5", "c_sob_0": "22/5", "c_sob_d": "6/5", "c_sob_n": "11/5", "cell_threshold": "beta>=A*d^4", "claim_type": "partial_result", "cond_c_pad": 12, "cond_ms_10_241_lb": "0.381648", "cond_ms_1_25_lb": "0.435136", "cond_q_eff_10_241_ub": "0.682735", "cond_q_eff_1_19_ub": "0.998669", "cond_q_eff_1_25_ub": "0.647177", "cond_q_range": "[5/4, 7/5]", "cond_rho_max": "1/19", "fixed_point_bits": 96, "haar_tv_prefactor": "29/20", "haar_tv_univ_prefactor": "49/5", "problem": "PC-000141", "sat_log_beta_coeff": "15/(64*pi)", "tamper_tests_rejected": "16/16", "uncond_cutoff": "beta^(5/16)", "zero_float_pure_stdlib": true}
+ALL_CHECKS_PASSED
